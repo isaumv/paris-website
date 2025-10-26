@@ -5,7 +5,7 @@
 
 :root {
     /* Colores primarios adaptados: 
-        Cambiamos el rosa/morado del moca por un color crema/tostado.
+        Cambiamos el color de acento por un tono tostado/capuccino.
     */
     --capuccino-accent: #a07a53; /* Marrón tostado medio */
     --capuccino-accent-900: #7b5f3f; /* Marrón oscuro para hover */
@@ -48,7 +48,7 @@
 
 /* Wrapper responsive para video (mantiene 16:9) */
 .video-wrapper {
-    /* 💥 CORRECCIÓN CRUCIAL: Ocupa ambas columnas del grid. Esto lo pone debajo de todo. */
+    /* CORRECCIÓN CRUCIAL: Ocupa ambas columnas del grid. Esto lo pone debajo de todo. */
     grid-column: 1 / -1; 
     
     justify-self: center;
@@ -69,12 +69,12 @@
     /* 16:9 - Esta línea asegura la altura correcta del contenedor */
 }
 
-/* 💥 Ajuste: Aseguramos que los elementos internos no interfieran con la altura generada por ::before */
+/* Ajuste: Aseguramos que los elementos internos no interfieran con la altura generada por ::before */
 .video-wrapper>* {
     position: absolute;
     inset: 0;
     width: 100%;
-    height: 100%; /* Mantener 100% aquí es generalmente correcto con padding-top */
+    height: 100%; 
     border: 0;
     object-fit: cover;
 }
@@ -202,7 +202,27 @@
 }
 
 
-/* ---------- Productos relacionados ---------- */
+/* ---------- Productos relacionados y Galería de Videos ---------- */
+.video-gallery {
+    padding: 2rem var(--page-padding);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container-videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    padding-top: 1.4rem;
+}
+
+.video-item video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
 .specials .container-products {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -225,35 +245,33 @@
     color: #222;
 }
 
+/* ======================================= */
+/* RESPONSIVIDAD */
+/* ======================================= */
+
 @media (max-width: 1024px) {
     :root {
-        /* Reducir el padding horizontal general en pantallas medianas */
         --page-padding: 1.8rem;
     }
     
     .container-product {
         grid-template-columns: 1fr;
-        padding: 4rem var(--page-padding); /* Usar la variable de padding */
-        gap: 3rem; /* Reducir el gap */
+        padding: 4rem var(--page-padding);
+        gap: 3rem;
     }
 
-    /* En mobile, el video debe seguir ocupando todo el ancho */
     .video-wrapper {
-        grid-column: auto; /* Ya no es necesario forzar las columnas en el layout de 1 columna */
+        grid-column: auto;
         max-width: 100%;
     }
 
-    /* GALERÍA DE VIDEOS (Asumiendo que usa una clase .container-videos-grid que no está en tu CSS, pero la agregaremos) */
     .container-videos-grid {
-        grid-template-columns: 1fr; /* Una sola columna para los videos de la galería */
+        grid-template-columns: 1fr;
         gap: 1.2rem;
         padding: 1.4rem var(--page-padding);
     }
-    /* FIN GALERÍA */
-
-    .video-item video,
-    .video-item iframe {
-        height: auto; /* Mejor dejar que el wrapper responsive lo controle, pero lo ajustamos si es necesario */
+    
+    .video-item video {
         max-height: 250px;
     }
 
@@ -265,16 +283,14 @@
         font-size: 1.8rem;
     }
     
-    /* Productos Relacionados */
     .specials .container-products {
-        grid-template-columns: repeat(2, 1fr); /* Mantenemos 2 columnas en tabletas, pero con padding ajustado */
+        grid-template-columns: repeat(2, 1fr);
         padding: 1.4rem var(--page-padding) 4rem;
     }
 }
 
 @media (max-width: 768px) {
     :root {
-        /* Reducir el padding horizontal general en pantallas pequeñas */
         --page-padding: 1rem;
     }
 
@@ -282,14 +298,8 @@
         padding: 2rem var(--page-padding);
         gap: 1.6rem;
     }
-
-    .video-wrapper::before {
-        padding-top: 56.25%;
-    }
     
-    .video-item video,
-    .video-item iframe {
-        height: auto;
+    .video-item video {
         max-height: 180px;
     }
 
@@ -315,16 +325,13 @@
         margin-bottom: 0.25rem;
     }
     
-    /* ☕️ AJUSTE CRÍTICO PARA MÓVILES */
-
-    /* Galería de Videos (Asumiendo que usa una clase .container-videos-grid) */
+    /* MÓVILES: Galerías y Opciones */
     .container-videos-grid {
-        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        grid-template-columns: 1fr;
         gap: 1rem;
         padding: 1rem var(--page-padding);
     }
 
-    /* Productos Relacionados */
     .specials .container-products {
         /* Cambiamos a 1 columna para productos relacionados en móviles */
         grid-template-columns: 1fr; 
@@ -333,23 +340,22 @@
     }
     
     .card-product {
-        max-width: 300px; /* Limitar el ancho de la tarjeta para que no se estire demasiado */
-        justify-self: center; /* Centrar la tarjeta si se limita el ancho */
+        max-width: 300px;
+        justify-self: center;
     }
 
-    /* Botón */
     .btn-add-to-cart {
         width: 100%; /* El botón se expande a todo el ancho en móvil */
         align-self: stretch;
     }
     
     .product-options {
-        flex-direction: column; /* Apilar label y select */
+        flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
     }
     
     .product-options select {
-        width: 100%; /* El selector se expande a todo el ancho */
+        width: 100%;
     }
 }

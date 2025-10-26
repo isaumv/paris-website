@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Paris Coffee Shop</title>
+    <link rel="stylesheet" href="css/flexboxgrid.min.css">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="compartidostyle.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJTMV2/4O/P0oB5v18+7aC53jT+N4D47s7l81tHhFj0F5k5yQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-item-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.6rem;
+        }
+
+        .checkout-item-details {
+            font-size: 1.4rem;
+            color: #666;
+        }
+
+        .checkout-summary-final {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #a3724f;
+            text-align: right;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        #pay-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #4b382d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.8rem;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #pay-button:hover {
+            background-color: #6f594b;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 30px;
+            border: 2px solid green;
+            color: green;
+            background-color: #e6ffe6;
+            border-radius: 10px;
+            font-size: 1.8rem;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .main-content {
+            padding-top: 135px; 
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+      <div class="container-hero">
+        <div class="container hero">
+          <button class="paris-menu-toggle" aria-controls="paris-menu-list" aria-expanded="false">
+            <i class="fa-solid fa-bars paris-menu-icon-open"></i>
+            <i class="fa-solid fa-xmark paris-menu-icon-close"></i>
+          </button>
+          <div class="customer-support">
+            <i class="fa-solid fa-headset"></i>
+            <div class="content-customer-support">
+              <span class="text">Soporte al cliente</span>
+              <span class="number">123-456-678</span>
+            </div>
+          </div>
+          <div class="container-logo ">
+            <i class="fa-solid fa-mug-saucer"></i>
+            <h1 class="logo"><a href="/">Paris Coffee Shop</a></h1>
+          </div>
+  
+          <div class="container-user">
+            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-basket-shopping"></i>
+            <div class="content-shopping-cart">
+              <span class="text">Carrito</span>
+              <span class="number">(0)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="container-navbar">
+          <div class="paris-menu-container">
+
+              <ul class="paris-menu-list" id="paris-menu-list">
+                  <li><a href="index.html">Inicio</a></li>
+                  <li><a href="menu.html">Menú</a></li>
+                  <li><a href="MocaHelado.html">Moca Helado</a></li>
+                  <li><a href="#">Expresso</a></li>
+                  <li><a href="Capuccino.html">Capuccino</a></li>
+                  <li><a href="#">Flat White</a></li>
+                  <li><a href="contacto.html">Contacto</a></li>
+                  <li><a href="#">Blog</a></li>
+              </ul>
+
+              <form class="paris-menu-search-form search-form">
+                  <input type="search" placeholder="Buscar productos..." />
+                  <button class="btn-search">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+              </form>
+          </div>
+      </div>
+  
+    </header>
+
+    <main class="main-content container menu-table-section">
+        <h1 class="heading-1">Página de Checkout 💳</h1>
+
+        <div class="checkout-container">
+            <h2>Resumen del Pedido</h2>
+
+            <div id="cart-items-checkout">
+            </div>
+
+            <div class="checkout-summary-final">
+                Total a Pagar: <span id="checkout-total">s/0.00</span>
+            </div>
+
+            <button id="pay-button">Pagar Ahora</button>
+            
+            <div id="success-message" class="success-message">
+                <i class="fa-solid fa-circle-check"></i>
+                <p>¡Pago Procesado con Éxito! Gracias por tu compra.</p>
+                <p>El pedido será entregado en 30 minutos.</p>
+            </div>
+            
+            <a href="menu.html" class="checkout-button" style="text-align: center; margin-top: 20px; background-color: #a3724f;">Volver al Menú</a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items-checkout');
+            const checkoutTotal = document.getElementById('checkout-total');
+            const payButton = document.getElementById('pay-button');
+            const successMessage = document.getElementById('success-message');
+
+            const getCart = () => JSON.parse(localStorage.getItem('cart')) || [];
+            
+            let currentCart = getCart();
+
+            function renderCheckout() {
+                let total = 0;
+                let itemsHTML = '';
+
+                if (currentCart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p style="text-align:center; font-size:1.6rem; padding: 20px 0;">Tu carrito está vacío. ¡Añade algo de nuestro menú!</p>';
+                    payButton.disabled = true;
+                } else {
+                    payButton.disabled = false;
+                    currentCart.forEach(item => {
+                        const itemTotal = item.price * item.quantity;
+                        total += itemTotal;
+                        itemsHTML += `
+                            <div class="checkout-item">
+                                <div>
+                                    <p class="checkout-item-name">${item.name}</p>
+                                    <p class="checkout-item-details">${item.quantity} x s/${item.price.toFixed(2)}</p>
+                                </div>
+                                <span>s/${itemTotal.toFixed(2)}</span>
+                            </div>
+                        `;
+                    });
+
+                    cartItemsContainer.innerHTML = itemsHTML;
+                }
+
+                checkoutTotal.textContent = `s/${total.toFixed(2)}`;
+            }
+
+            renderCheckout();
+
+            payButton.addEventListener('click', () => {
+                if (currentCart.length === 0) {
+                    alert('El carrito está vacío, no se puede pagar.');
+                    return;
+                }
+
+                payButton.style.display = 'none';
+                successMessage.style.display = 'block';
+                cartItemsContainer.innerHTML = '';
+                checkoutTotal.textContent = 's/0.00';
+                
+                localStorage.removeItem('cart');
+                
+                const cartCountElement = document.querySelector('.container-user .content-shopping-cart .number');
+                if (cartCountElement) {
+                    cartCountElement.textContent = '(0)';
+                }
+            });
+        });
+    </script>
+
+    <footer class="footer">
+      <div class="container container-footer">
+        <div class="row">
+          <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+            <div class="contact-info">
+              <p class="title-footer">Información de Contacto</p>
+              <ul>
+                <li>
+                  Dirección: 71 Pennington Lane Vernon Rockville, CT 06066
+                </li>
+                <li>Teléfono: 123-456-7890</li>
+                <li>Fax: 55555300</li>
+                <li>EmaiL: baristas@support.com</li>
+              </ul>
+              <div class="social-icons">
+                <span class="facebook">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </span>
+                <span class="twitter">
+                  <i class="fa-brands fa-twitter"></i>
+                </span>
+                <span class="youtube">
+                  <i class="fa-brands fa-youtube"></i>
+                </span>
+                <span class="pinterest">
+                  <i class="fa-brands fa-pinterest-p"></i>
+                </span>
+                <span class="instagram">
+                  <i class="fa-brands fa-instagram"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+            <div class="information">
+              <p class="title-footer">Información</p>
+              <ul>
+                <li><a href="#">Acerca de Nosotros</a></li>
+                <li><a href="#">Información Delivery</a></li>
+                <li><a href="#">Politicas de Privacidad</a></li>
+                <li><a href="#">Términos y condiciones</a></li>
+                <li><a href="contacto.html">Contactános</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+            <div class="my-account">
+              <p class="title-footer">Mi cuenta</p>
+              <ul>
+                <li><a href="#">Mi cuenta</a></li>
+                <li><a href="#">Historial de ordenes</a></li>
+                <li><a href="#">Lista de deseos</a></li>
+                <li><a href="#">Boletín</a></li>
+                <li><a href="#">Reembolsos</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+            <div class="newsletter">
+              <p class="title-footer">Boletín informativo</p>
+              <div class="content">
+                <p>
+                  Suscríbete a nuestros boletines ahora y mantente al
+                  día con nuevas colecciones y ofertas exclusivas.
+                </p>
+                <input type="email" placeholder="Ingresa el correo aquí...">
+                <button>Suscríbete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <div class="copyright">
+          <p>
+            Paris Coffee Shop ; 2025
+          </p>
+  
+          <img src="imagenes/payment.png" alt="Pagos">
+        </div>
+      </div>
+    </footer>
+</body>
+
+</html>
