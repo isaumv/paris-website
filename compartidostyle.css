@@ -1,0 +1,637 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ********************************* */
+/* CONFIGURACIÓN BASE Y UTILIDADES */
+/* ********************************* */
+:root {
+    --primary-color: #f3e1f1da;
+    --background-color: #f9f5f0;
+    --dark-color: #151515;
+    --hover-scale: 1.12;
+    --hover-time: 200ms;
+}
+
+html {
+    font-size: 62.5%;
+    font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* * CORRECCIÓN CLAVE:
+ * Se asume que el header fijo (container-hero + container-navbar) ocupa alrededor de 135px.
+ * El contenido principal debe empujarse hacia abajo para no quedar oculto.
+ */
+main.main-content {
+    padding-top: 135px;
+}
+
+
+/* ********************************* */
+/* HEADER PRINCIPAL (container-hero) */
+/* ********************************* */
+.container-hero {
+    background-color: #f9f5f0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Z-index más alto */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    border-radius: 0 0 1rem 1rem;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.customer-support {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.customer-support i {
+    font-size: 3.3rem;
+    transition: transform var(--hover-time) ease;
+    will-change: transform;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.customer-support i:hover {
+    transform: scale(var(--hover-scale));
+}
+
+.content-customer-support {
+    display: flex;
+    flex-direction: column;
+}
+
+.container-logo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.container-logo i {
+    font-size: 3rem;
+    transition: transform var(--hover-time) ease;
+    will-change: transform;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.container-logo i:hover {
+    transform: scale(var(--hover-scale));
+}
+
+.container-logo h1 a {
+    text-decoration: none;
+    color: #000;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.container-user {
+    display: flex;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.container-user .fa-user {
+    font-size: 3rem;
+    color: #d451c6da;
+    padding-right: 2.5rem;
+    border-right: 1px solid #e2e2e2;
+    transition: transform var(--hover-time) ease;
+    will-change: transform;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.container-user .fa-user:hover {
+    transform: scale(var(--hover-scale));
+}
+
+.container-user .fa-basket-shopping {
+    font-size: 3rem;
+    color: #d451c6da;
+    padding-left: 1rem;
+    transition: transform var(--hover-time) ease;
+    will-change: transform;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.container-user .fa-basket-shopping:hover {
+    transform: scale(var(--hover-scale));
+}
+
+.content-shopping-cart {
+    display: flex;
+    flex-direction: column;
+    /* CORRECCIÓN: Estaba 'colum' */
+}
+
+
+/* ********************************* */
+/* NAVBAR (container-navbar) */
+/* ********************************* */
+.container-navbar {
+    background-color: var(--primary-color);
+    /* El margen es la altura de tu container-hero: 80px */
+    margin-top: 80px;
+    position: fixed;
+    /* Hacemos la navbar también fija */
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 999;
+    /* Alto z-index, bajo el container-hero */
+    padding: 1rem 0;
+}
+
+/* ** Estilos de búsqueda genéricos (solo se usan en desktop) ** */
+.search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 2px solid #fff;
+    border-radius: 2rem;
+    background-color: #fff;
+    height: 4.4rem;
+}
+
+.search-form input {
+    outline: none;
+    font-family: inherit;
+    border: none;
+    width: 25rem;
+    font-size: 1.4rem;
+    padding: 0 2rem;
+    color: #777;
+    cursor: pointer
+}
+
+.search-form input::-webkit-search-cancel-button {
+    appearance: none;
+}
+
+.search-form .btn-search {
+    border: none;
+    background-color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 1rem;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    will-change: transform;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.search-form .btn-search:hover {
+    transform: scale(var(--hover-scale));
+}
+
+.btn-search i {
+    font-size: 2rem;
+    color: #fff;
+}
+
+
+/* ---------------------------------------------------- */
+/* ESTILOS ESPECÍFICOS DEL MENÚ HAMBURGUESA (paris-menu) */
+/* ---------------------------------------------------- */
+
+.paris-menu-container {
+    /* Contenedor Flex para la barra de navegación */
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* Alinea a la izquierda en móvil */
+    width: 100%;
+    min-height: 44px;
+    /* Altura mínima para asegurar el espacio del botón */
+}
+
+/* ------------------ */
+/* 1. TOGGLE BUTTON */
+/* ------------------ */
+.paris-menu-toggle {
+    background: none;
+    border: none;
+    color: var(--dark-color);
+    font-size: 2.5rem;
+    cursor: pointer;
+    display: block;
+    /* Visible en móvil */
+    z-index: 1001;
+}
+
+/* Ocultar el ícono 'X' (cerrar) por defecto */
+.paris-menu-icon-close {
+    display: none;
+}
+
+/* Ocultar elementos de búsqueda en móvil por defecto */
+.paris-menu-search-form,
+.paris-menu-btn-search {
+    display: none;
+}
+
+/* ------------------ */
+/* 2. MENÚ LISTA (MÓVIL) */
+/* ------------------ */
+.paris-menu-list {
+    position: fixed;
+
+    top: 70px;
+    left: -250px;
+    /* Oculto fuera de pantalla */
+    width: 250px;
+    /* HEIGHT: Resta la altura del header para que el menú no se salga de la pantalla */
+    height: 100vh;
+    z-index: 998;
+    background-color: #d969cc;
+    margin: 0;
+    list-style: none;
+    padding: 0;
+    overflow-y: auto;
+
+    /* Estructura y transición */
+    display: flex;
+    flex-direction: column;
+    transition: left 0.3s ease-in-out;
+}
+
+.paris-menu-list li {
+    border-bottom: 1px solid rgb(241 167 232);
+}
+
+.paris-menu-list a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+
+.paris-menu-list a:hover {
+    background-color: #444;
+}
+
+/* ------------------ */
+/* 3. ESTADO ABIERTO (JS lo Toglea) */
+/* ------------------ */
+.paris-menu-list.is-open {
+    left: 0;
+    /* Desliza el menú a la vista */
+}
+
+/* Intercambio de íconos cuando está abierto */
+.paris-menu-toggle[aria-expanded="true"] .paris-menu-icon-open {
+    display: none;
+}
+
+.paris-menu-toggle[aria-expanded="true"] .paris-menu-icon-close {
+    display: block;
+    color: black;
+}
+
+
+/* ********************************* */
+/* FOOTER */
+/* ********************************* */
+.footer {
+    background-color: var(--primary-color);
+}
+
+.container-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    padding: 3rem;
+}
+
+/* Se eliminó la clase .menu-footer ya que se usa flexboxgrid para el layout */
+
+.title-footer {
+    font-weight: 600;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+
+.contact-info,
+.information,
+.my-account,
+.newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-info ul,
+.information ul,
+.my-account ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-info ul li,
+.information ul li,
+.my-account ul li {
+    list-style: none;
+    color: #000000;
+    font-size: 1.4rem;
+    font-weight: 300;
+}
+
+.information ul li a,
+.my-account ul li a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: 300;
+}
+
+.information ul li a:hover,
+.my-account ul li a:hover {
+    color: var(--dark-color);
+}
+
+.social-icons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-icons span {
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--hover-time) ease;
+    will-change: transform;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.social-icons span:hover {
+    transform: scale(var(--hover-scale));
+}
+
+.social-icons span i {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.facebook {
+    background-color: #3b5998;
+}
+
+.twitter {
+    background-color: #00acee;
+}
+
+.youtube {
+    background-color: #c4302b;
+}
+
+.pinterest {
+    background-color: #c8232c;
+}
+
+.instagram {
+    background: linear-gradient(#405de6,
+            #833ab4,
+            #c13584,
+            #e1306c,
+            #fd1d1d,
+            #f56040,
+            #fcaf45);
+}
+
+.newsletter .content p {
+    font-size: 1.4rem;
+    color: #000000;
+    font-weight: 300;
+}
+
+.newsletter .content input {
+    outline: none;
+    background: none;
+    border: none;
+    border-bottom: 2px solid #d2b495;
+    cursor: pointer;
+    padding: 0.5rem 0 1.2rem;
+    color: var(--dark-color);
+    display: block;
+    margin-bottom: 3rem;
+    margin-top: 2rem;
+    width: 100%;
+    font-family: inherit;
+}
+
+.newsletter .content input::-webkit-input-placeholder {
+    color: #eee;
+}
+
+.newsletter .content button {
+    border: none;
+    background-color: #000;
+    color: #fff;
+    text-transform: uppercase;
+    padding: 1rem 3rem;
+    border-radius: 2rem;
+    font-size: 1.4rem;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform var(--hover-time) ease;
+    will-change: transform;
+    transform-origin: center center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.newsletter .content button:hover {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    transform: scale(var(--hover-scale));
+}
+
+.copyright {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid #d2b495;
+}
+
+.copyright p {
+    font-weight: 400;
+    font-size: 1.6rem;
+}
+
+
+/* ********************************* */
+/* RESPONSIVE (Móvil) */
+/* ********************************* */
+
+@media (max-width: 767px) {
+    .container-logo h1 a {
+        font-size: 1.5rem;
+    }
+
+    .customer-support {
+        display: none;
+    }
+
+    .content-shopping-cart .text {
+        display: none;
+    }
+
+    .container-hero {
+        padding: 0 2rem;
+    }
+
+    .container-navbar {
+        display: none;
+    }
+
+    .hero {
+        justify-content: space-around;
+    }
+
+    .heading-1 {
+        font-size: 2.5rem;
+    }
+
+    main.main-content {
+        padding-top: 20px;
+    }
+
+}
+
+
+/* ********************************* */
+/* RESPONSIVE (Desktop) */
+/* ********************************* */
+@media (min-width: 768px) {
+
+    /* Ajustes generales de logo */
+    .container-logo h1 a {
+        font-size: 2rem;
+        /* Tamaño mediano */
+    }
+
+    /* Mostrar soporte al cliente si es necesario */
+    .customer-support {
+        display: flex;
+    }
+
+    /* Asegurar que el logo sea grande en pantallas grandes */
+    @media (min-width: 1024px) {
+        .container-logo h1 a {
+            font-size: 3rem;
+        }
+    }
+
+
+    /* -- REGLAS DE NAVEGACIÓN DESKTOP -- */
+    .paris-menu-toggle {
+        display: none;
+        /* Oculta el ícono de hamburguesa */
+    }
+
+    .paris-menu-search-form,
+    .paris-menu-btn-search {
+        display: flex;
+        /* Muestra los elementos de búsqueda */
+    }
+
+    .paris-menu-container {
+        /* Permite que los elementos se separen: [Menú] [Formulario] [Botón] */
+        justify-content: space-between;
+        padding: 0 50px;
+    }
+
+    /* -- RESTABLECER MENÚ LISTA A HORIZONTAL -- */
+    .paris-menu-list {
+        /* Desactiva el posicionamiento fijo y lo devuelve al flujo normal */
+        position: static;
+        top: auto;
+        left: auto;
+        width: auto;
+        height: auto;
+        z-index: auto;
+        background-color: transparent;
+        padding-top: 0;
+
+        /* Hacemos la lista horizontal */
+        display: flex;
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .paris-menu-list li {
+        border-bottom: none;
+    }
+
+    .paris-menu-list a {
+        padding: 1rem 0;
+        color: var(--dark-color);
+        /* Aquí van tus estilos de hover de navbar: */
+        position: relative;
+    }
+
+    .paris-menu-list a::after {
+        content: '';
+        position: absolute;
+        width: 1.5rem;
+        height: 1px;
+        background-color: var(--background-color);
+        bottom: -3px;
+        left: 50%;
+        transform: translate(-50%, 50%);
+        opacity: 0;
+        transition: all .3s ease;
+    }
+
+    .paris-menu-list a:hover::after {
+        opacity: 1;
+    }
+
+    .paris-menu-list a:hover {
+        color: var(--background-color)
+    }
+
+    /* Ajuste de formulario de búsqueda */
+    .paris-menu-search-form {
+        margin-left: 20px;
+        display: flex;
+    }
+}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capuccino - Paris Coffee Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="Capuccino.css">
+</head>
+
+<body>
+    <header>
+        <div class="container-hero">
+            <div class="container hero">
+                <div class="customer-support">
+                    <i class="fa-solid fa-headset"></i>
+                    <div class="content-customer-support">
+                        <span class="text">Soporte al cliente</span>
+                        <span class="number">123-456-678</span>
+                    </div>
+                </div>
+                <div class="container-logo">
+                    <i class="fa-solid fa-mug-saucer"></i>
+                    <h1 class="logo"><a href="/">Paris Coffee Shop</a></h1>
+                </div>
+
+                <div class="container-user">
+                    <i class="fa-solid fa-user"></i>
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <div class="content-shopping-cart">
+                        <span class="text">Carrito</span>
+                        <span class="number">(0)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-navbar">
+            <nav class="navbar container">
+                <i class="fa-solid fa-bars"></i>
+                <ul class="menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="menu.html">Menú</a></li>
+                    <li><a href="MocaHelado.html">Moca Helado</a></li>
+                    <li><a href="#">Expresso</a></li>
+                    <li class="current-page"><a href="Capuccino.html">Capuccino</a></li>
+                    <li><a href="#">Flat White</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+
+                <form class="search-form">
+                    <input type="search" placeholder="Buscar..." />
+                </form>
+
+                <button class="btn-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="container container-product" id="detalles">
+            
+            <div class="product-media">
+                <img src="imagenes/cafe-capuccino.png" alt="Capuccino" />
+            </div>
+
+            <div class="product-details">
+                <h2 class="product-title">Capuccino Italiano Clásico</h2>
+                <p class="product-price">s/16.50</p>
+
+                <p class="product-description">
+                    Nuestro Capuccino clásico se prepara respetando la proporción dorada 1/3: 1/3: 1/3. Disfruta de
+                    una base de espresso fuerte, equilibrado con leche vaporizada y una capa generosa de espuma
+                    aterciopelada, terminado con una pizca de cacao. Perfecto para un comienzo de día elegante.
+                </p>
+
+                <section class="product-explanation">
+                    <h3>¿Qué hace especial a un Capuccino?</h3>
+                    <p>
+                        El Capuccino se distingue por su **equilibrio textural**. Consiste en un tercio de espresso,
+                        un tercio de leche vaporizada y un tercio de espuma de leche. La clave está en la
+                        **microespuma** (microfoam): una espuma brillante, cremosa y densa que se integra
+                        perfectamente con el café, no solo burbujas secas.
+                    </p>
+
+                    <h4>Ingredientes (Tamaño estándar)</h4>
+                    <ul>
+                        <li>1 shot de **espresso** (30 ml)</li>
+                        <li>60 ml de **leche vaporizada** (parte líquida)</li>
+                        <li>60 ml de **espuma de leche** (microespuma, parte aireada)</li>
+                        <li>Cacao en polvo o canela para espolvorear (opcional)</li>
+                    </ul>
+
+                    <h4>Preparación (Método Clásico)</h4>
+                    <ol>
+                        <li>Extrae un **shot simple o doble de espresso** (30 ml - 60 ml) directamente en una taza
+                            precalentada de 150-180 ml.</li>
+                        <li>**Vaporiza la leche** (generalmente entera o semi-desnatada) hasta alcanzar una
+                            temperatura de 60-65°C, asegurando que se forme una microespuma densa.</li>
+                        <li>Golpea suavemente la jarra contra la encimera para eliminar burbujas grandes.</li>
+                        <li>Vierte la leche inmediatamente sobre el espresso, primero la parte líquida, luego usando
+                            una cuchara o el movimiento de la jarra para incorporar la **capa gruesa de espuma** en
+                            la parte superior.</li>
+                        <li>Espolvorea ligeramente con cacao o canela justo antes de servir.</li>
+                    </ol>
+
+                    <h4>Diferencia con el Latte</h4>
+                    <ul>
+                        <li>**Capuccino:** Más espuma (1/3), sabor a café más fuerte.</li>
+                        <li>**Latte:** Menos espuma (solo una capa fina), más leche líquida, sabor a leche
+                            predominante.</li>
+                    </ul>
+                </section>
+
+                <div class="product-options">
+                    <label for="size">Tamaño:</label>
+                    <select id="size" name="size">
+                        <option value="small">Clásico (150 ml)</option>
+                        <option value="medium" selected>Mediano (180 ml)</option>
+                        <option value="large">Grande (240 ml)</option>
+                    </select>
+                </div>
+
+                <button class="btn-add-to-cart">Agregar al Carrito</button>
+            </div>
+            
+            <div class="video-wrapper">
+                <video controls poster="imagenes/capuccino-poster.jpg" width="640" height="360"
+                    aria-label="Video preparación Capuccino">
+                    <source src="Videos/videoplayback (3).mp4" type="video/mp4" />
+                </video>
+            </div>
+            
+        </section> <section class="container video-gallery">
+            <h1 class="heading-1">🎥 Cómo preparamos</h1>
+
+            <div class="container-videos-grid">
+                <div class="video-item">
+                    <video controls preload="metadata">
+                        <source src="Videos/granosdecafe.mp4" type="video/mp4" />
+                        <p>Tu navegador no puede reproducir este video.</p>
+                    </video>
+                </div>
+                <div class="video-item">
+                    <video controls preload="metadata">
+                        <source src="Videos/videodecafe.mp4" type="video/mp4" />
+                        <p>Tu navegador no puede reproducir este video.</p>
+                    </video>
+                </div>
+            </div>
+        </section>
+        
+        <section class="container specials">
+            <h1 class="heading-1">También te puede gustar</h1>
+
+            <div class="container-products">
+                <div class="card-product">
+                    <div class="container-img">
+                        <img src="imagenes/flatwhite.pgn.webp" alt="Flat White" />
+                    </div>
+                    <div class="content-card-product">
+                        <h3>Flat White</h3>
+                        <p class="price">s/17.00</p>
+                    </div>
+                </div>
+
+                <div class="card-product">
+                    <div class="container-img">
+                        <img src="imagenes/expresso.png" alt="Expresso" />
+                    </div>
+                    <div class="content-card-product">
+                        <h3>Expresso</h3>
+                        <p class="price">s/10.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container container-footer">
+            <div class="menu-footer">
+                <div class="contact-info">
+                    <p class="title-footer">Información de Contacto</p>
+                    <ul>
+                        <li>
+                            Dirección: 71 Pennington Lane Vernon Rockville, CT
+                            06066
+                        </li>
+                        <li>Teléfono: 123-456-7890</li>
+                        <li>Fax: 55555300</li>
+                        <li>EmaiL: baristas@support.com</li>
+                    </ul>
+                    <div class="social-icons">
+                        <span class="facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </span>
+                        <span class="twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </span>
+                        <span class="youtube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </span>
+                        <span class="pinterest">
+                            <i class="fa-brands fa-pinterest-p"></i>
+                        </span>
+                        <span class="instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="information">
+                    <p class="title-footer">Información</p>
+                    <ul>
+                        <li><a href="#">Acerca de Nosotros</a></li>
+                        <li><a href="#">Información Delivery</a></li>
+                        <li><a href="#">Politicas de Privacidad</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="contacto.html">Contactános</a></li>
+                    </ul>
+                </div>
+
+                <div class="my-account">
+                    <p class="title-footer">Mi cuenta</p>
+
+                    <ul>
+                        <li><a href="#">Mi cuenta</a></li>
+                        <li><a href="#">Historial de ordenes</a></li>
+                        <li><a href="#">Lista de deseos</a></li>
+                        <li><a href="#">Boletín</a></li>
+                        <li><a href="#">Reembolsos</a></li>
+                    </ul>
+                </div>
+              
+               
+
+                <div class="newsletter">
+                    <p class="title-footer">Boletín informativo</p>
+
+                    <div class="content">
+                        <p>
+                            Suscríbete a nuestros boletines ahora y mantente al
+                            día con nuevas colecciones y ofertas exclusivas.
+                        </p>
+                        <input type="email" placeholder="Ingresa el correo aquí...">
+                        <button>Suscríbete</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>
+                    Paris Coffee Shop ; 2025
+                </p>
+
+                <img src="imagenes/payment.png" alt="Pagos">
+            </div>
+        </div>
+    </footer>
+    <script src="https://kit.fontawesome.com/81581fb069.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

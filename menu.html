@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú - Paris Coffee Shop</title>
+  <link rel="stylesheet" href="css/flexboxgrid.min.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="compartidostyle.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJTMV2/4O/P0oB5v18+7aC53jT+N4D47s7l81tHhFj0F5k5yQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* [Sección de estilos de tarjeta] - Mantenemos tus estilos de tarjetas aquí */
+
+    .card-grid {
+      display: grid;
+      /* Por defecto, una columna en móviles */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .menu-card {
+      background-color: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+
+    /* --- Elementos de la Tarjeta --- */
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+
+    .card-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-right: 15px;
+      border: 2px solid #a3724f;
+      /* Color café para el borde */
+    }
+
+    .card-title {
+      font-size: 1.5em;
+      color: #333;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .card-description {
+      font-size: 1em;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.4;
+      flex-grow: 1;
+      /* Para que todas las descripciones tengan la misma altura */
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+
+    .card-price {
+      font-size: 1.6em;
+      color: #a3724f;
+      /* Color principal del café */
+      font-weight: 800;
+    }
+
+    .card-button {
+      background-color: #4b382d;
+      /* Café oscuro */
+      color: #ffffff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .card-button:hover {
+      background-color: #6f594b;
+    }
+
+    .card-button i {
+      margin-left: 8px;
+    }
+
+
+    /* Adaptación para pantallas más grandes (opcional) */
+    @media (min-width: 768px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container-hero">
+      <div class="container hero">
+        <button class="paris-menu-toggle" aria-controls="paris-menu-list" aria-expanded="false">
+          <i class="fa-solid fa-bars paris-menu-icon-open"></i>
+          <i class="fa-solid fa-xmark paris-menu-icon-close"></i>
+        </button>
+        <div class="customer-support">
+          <i class="fa-solid fa-headset"></i>
+          <div class="content-customer-support">
+            <span class="text">Soporte al cliente</span>
+            <span class="number">123-456-678</span>
+          </div>
+        </div>
+        <div class="container-logo ">
+          <i class="fa-solid fa-mug-saucer"></i>
+          <h1 class="logo"><a href="/">Paris Coffee Shop</a></h1>
+        </div>
+
+        <div class="container-user">
+          <i class="fa-solid fa-user"></i>
+          <i class="fa-solid fa-basket-shopping"></i>
+          <div class="content-shopping-cart">
+            <span class="text">Carrito</span>
+            <span class="number">(0)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sm:container-navbar">
+      <div class="paris-menu-container">
+
+
+        <ul class="paris-menu-list" id="paris-menu-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="MocaHelado.html">Moca Helado</a></li>
+          <li><a href="#">Expresso</a></li>
+          <li><a href="Capuccino.html">Capuccino</a></li>
+          <li><a href="#">Flat White</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+
+        <form class="paris-menu-search-form">
+          <input type="search" placeholder="Buscar..." />
+        </form>
+
+        <button class="paris-menu-btn-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+    <div class="container-navbar">
+      <div class="paris-menu-container">
+        <ul class="paris-menu-list" id="paris-menu-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="MocaHelado.html">Moca Helado</a></li>
+          <li><a href="#">Expresso</a></li>
+          <li><a href="Capuccino.html">Capuccino</a></li>
+          <li><a href="#">Flat White</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+
+        <form class="paris-menu-search-form">
+          <input type="search" placeholder="Buscar..." />
+        </form>
+
+        <button class="paris-menu-btn-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="main-content container menu-table-section">
+    <h1 class="heading-1">☕ Menú de Bebidas y Postres</h1>
+
+    <p class="menu-intro">
+      Explora nuestra selección cuidadosamente elegida de cafés, bebidas frías y delicias. Todos preparados con
+      granos de origen y pasión.
+    </p>
+
+    <h2 class="menu-category-title">Cafés Clásicos Calientes </h2>
+    <div class="table-container">
+      <table class="coffee-menu-table">
+        <thead>
+          <tr>
+            <th>Bebida</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Bebida">Espresso </td>
+            <td data-label="Descripción">Doble shot concentrado, intenso y aromático.</td>
+            <td data-label="Precio">s/9</td>
+          </tr>
+          <tr>
+            <td data-label="Bebida">Americano</td>
+            <td data-label="Descripción">Espresso diluido con agua caliente, suave y tradicional.</td>
+            <td data-label="Precio">s/8.50</td>
+          </tr>
+          <tr>
+            <td data-label="Bebida">Cappuccino</td>
+            <td data-label="Descripción">Partes iguales de espresso, leche al vapor y rica espuma de leche.
+            </td>
+            <td data-label="Precio">s/18</td>
+          </tr>
+          <tr>
+            <td data-label="Bebida">Café Australiano</td>
+            <td data-label="Descripción">Shot de espresso con un poco de leche .
+            </td>
+            <td data-label="Precio">s/11.6</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="menu-category-title">Bebidas Frías y Especiales </h2>
+    <div class="table-container">
+      <table class="coffee-menu-table">
+        <thead>
+          <tr>
+            <th>Bebida</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Bebida">Matcha Latte</td>
+            <td data-label="Descripción">concentrado de matcha con leche fria .</td>
+            <td data-label="Precio">s/16.90</td>
+          </tr>
+          <tr>
+            <td data-label="Bebida">Moccachino</td>
+            <td data-label="Descripción">Mezcla de café, leche, fudge y crema batida.</td>
+            <td data-label="Precio">s/18</td>
+          </tr>
+          <tr>
+            <td data-label="Bebida">Affogato</td>
+            <td data-label="Descripción">Helado de vainilla cubierto con un shot caliente de espresso.</td>
+            <td data-label="Precio">s/16</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="menu-category-title">Cafés Clásicos Calientes </h2>
+    <div class="card-grid">
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/expresso.png" alt="Expresso " class="card-img">
+          <h3 class="card-title">Expresso Simple</h3>
+        </div>
+        <p class="card-description"> Shot concentrado, intenso y aromático.</p>
+        <div class="card-footer">
+          <span class="card-price">s/9.00</span>
+          <button class="card-button" data->Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/cafe-americano.png" alt="Americano" class="card-img">
+          <h3 class="card-title">Americano</h3>
+        </div>
+        <p class="card-description">Espresso diluido con agua caliente, suave y tradicional.</p>
+        <div class="card-footer">
+          <span class="card-price">s/8.50</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/cafe-capuccino.png" alt="Cappuccino" class="card-img">
+          <h3 class="card-title">Cappuccino</h3>
+        </div>
+        <p class="card-description">Partes iguales de espresso, leche al vapor y rica espuma de leche.</p>
+        <div class="card-footer">
+          <span class="card-price">s/18.00</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/cafe-australiano.jpg" alt="Café Australiano" class="card-img">
+          <h3 class="card-title">Café Australiano</h3>
+        </div>
+        <p class="card-description">shot de expresso y un poco de leche</p>
+        <div class="card-footer">
+          <span class="card-price">s/11.60</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="menu-category-title">Bebidas Frías y Especiales </h2>
+    <div class="card-grid">
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/bebida-matcha.png" alt="Matcha Latte" class="card-img">
+          <h3 class="card-title">Matcha Latte</h3>
+        </div>
+        <p class="card-description">Concentrado de matcha, infusionado en frío con leche por 18 horas para un sabor
+          suave.</p>
+        <div class="card-footer">
+          <span class="card-price">s/16</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/cafe-mocha.png" alt="Moccachino" class="card-img">
+          <h3 class="card-title">Moccachino</h3>
+        </div>
+        <p class="card-description">Mezcla de café, leche, fudge y crema batida.</p>
+        <div class="card-footer">
+          <span class="card-price">s/18</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/cafe-afogatto.png" alt="Affogato" class="card-img">
+          <h3 class="card-title">Affogato</h3>
+        </div>
+        <p class="card-description">Helado de vainilla cubierto con un shot caliente de espresso.</p>
+        <div class="card-footer">
+          <span class="card-price">s/16</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="menu-category-title">Postres de la Casa </h2>
+
+    <div class="card-grid">
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/tartadequeso.png" alt="Tarta de Queso con Frutos Rojos" class="card-img">
+          <h3 class="card-title">Tarta de Queso c/ Frutos Rojos</h3>
+        </div>
+        <p class="card-description">Delicada tarta de queso al estilo New York, cubierta con una salsa casera de fresas
+          y arándanos frescos.</p>
+        <div class="card-footer">
+          <span class="card-price">s/12.50</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/croissantdealmendras.png" alt="Croissant de Almendra" class="card-img">
+          <h3 class="card-title">Croissant de Almendra</h3>
+        </div>
+        <p class="card-description">Nuestro clásico croissant hojaldrado, horneado al día, con un delicioso relleno y
+          topping de almendras tostadas.</p>
+        <div class="card-footer">
+          <span class="card-price">s/7.75</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-header">
+          <img src="imagenes/macarons.png" alt="Macarons Surtidos" class="card-img">
+          <h3 class="card-title">Macarons Surtidos</h3>
+        </div>
+        <p class="card-description">Caja de 6 macarons con sabores variados y colores vibrantes. Un dulce y colorido
+          detalle para llevar.</p>
+        <div class="card-footer">
+          <span class="card-price">s/12.00</span>
+          <button class="card-button">Agregar <i class="fa-solid fa-basket-shopping"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container container-footer">
+      <div class="row">
+        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+          <div class="contact-info">
+            <p class="title-footer">Información de Contacto</p>
+            <ul>
+              <li>
+                Dirección: 71 Pennington Lane Vernon Rockville, CT 06066
+              </li>
+              <li>Teléfono: 123-456-7890</li>
+              <li>Fax: 55555300</li>
+              <li>EmaiL: baristas@support.com</li>
+            </ul>
+            <div class="social-icons">
+              <span class="facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </span>
+              <span class="twitter">
+                <i class="fa-brands fa-twitter"></i>
+              </span>
+              <span class="youtube">
+                <i class="fa-brands fa-youtube"></i>
+              </span>
+              <span class="pinterest">
+                <i class="fa-brands fa-pinterest-p"></i>
+              </span>
+              <span class="instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+          <div class="information">
+            <p class="title-footer">Información</p>
+            <ul>
+              <li><a href="#">Acerca de Nosotros</a></li>
+              <li><a href="#">Información Delivery</a></li>
+              <li><a href="#">Politicas de Privacidad</a></li>
+              <li><a href="#">Términos y condiciones</a></li>
+              <li><a href="contacto.html">Contactános</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+          <div class="my-account">
+            <p class="title-footer">Mi cuenta</p>
+            <ul>
+              <li><a href="#">Mi cuenta</a></li>
+              <li><a href="#">Historial de ordenes</a></li>
+              <li><a href="#">Lista de deseos</a></li>
+              <li><a href="#">Boletín</a></li>
+              <li><a href="#">Reembolsos</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-md-3 col-lg-3">
+          <div class="newsletter">
+            <p class="title-footer">Boletín informativo</p>
+            <div class="content">
+              <p>
+                Suscríbete a nuestros boletines ahora y mantente al
+                día con nuevas colecciones y ofertas exclusivas.
+              </p>
+              <input type="email" placeholder="Ingresa el correo aquí...">
+              <button>Suscríbete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>
+          Paris Coffee Shop ; 2025
+        </p>
+
+        <img src="imagenes/payment.png" alt="Pagos">
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://kit.fontawesome.com/81581fb069.js" crossorigin="anonymous"></script>
+  <script src="js/scripts.js"></script>
+
+</body>
+
+</html>

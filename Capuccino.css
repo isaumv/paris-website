@@ -1,0 +1,355 @@
+/* ======================================= */
+/* Archivo: Capuccino.css */
+/* Temática: Capuccino (Tono Marrón/Crema) */
+/* ======================================= */
+
+:root {
+    /* Colores primarios adaptados: 
+        Cambiamos el rosa/morado del moca por un color crema/tostado.
+    */
+    --capuccino-accent: #a07a53; /* Marrón tostado medio */
+    --capuccino-accent-900: #7b5f3f; /* Marrón oscuro para hover */
+    
+    --moca-accent: var(--capuccino-accent); /* Usamos el nuevo color en las variables antiguas */
+    --moca-accent-900: var(--capuccino-accent-900);
+    
+    --muted: #6f6f6f;
+    --card-bg: #ffffff;
+    --page-padding: 2.4rem;
+}
+
+/* ---------- Layout producto ---------- */
+.container-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+    gap: 4rem;
+    align-items: start;
+    padding: 6rem var(--page-padding);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Media: imagen principal + video */
+.product-media {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+}
+
+.product-media img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    background: linear-gradient(180deg, #fff 0%, #fbfbfb 100%);
+}
+
+/* Wrapper responsive para video (mantiene 16:9) */
+.video-wrapper {
+    /* 💥 CORRECCIÓN CRUCIAL: Ocupa ambas columnas del grid. Esto lo pone debajo de todo. */
+    grid-column: 1 / -1; 
+    
+    justify-self: center;
+    width: 100%;
+    max-width: 720px;
+    margin: 0.6rem auto 0;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.video-wrapper::before {
+    content: "";
+    display: block;
+    padding-top: 56.25%;
+    /* 16:9 - Esta línea asegura la altura correcta del contenedor */
+}
+
+/* 💥 Ajuste: Aseguramos que los elementos internos no interfieran con la altura generada por ::before */
+.video-wrapper>* {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%; /* Mantener 100% aquí es generalmente correcto con padding-top */
+    border: 0;
+    object-fit: cover;
+}
+
+/* Si hay <video> local */
+.video-wrapper video {
+    display: block;
+    background: #000;
+}
+
+/* Si hay iframe (YouTube) */
+.video-embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---------- Detalles del producto ---------- */
+.product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.product-title {
+    font-size: 3rem;
+    line-height: 1.05;
+    margin: 0;
+    color: #222;
+}
+
+.product-price {
+    /* Color de acento para el precio */
+    font-size: 2.1rem;
+    color: var(--capuccino-accent); 
+    font-weight: 700;
+    margin: 0.2rem 0 0.8rem;
+}
+
+.product-description {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 0.6rem;
+}
+
+/* ---------- Card de explicación / receta ---------- */
+.product-explanation {
+    background: var(--card-bg);
+    padding: 1.6rem;
+    border-radius: 10px;
+    margin-top: 0.8rem;
+    box-shadow: 0 8px 20px rgba(8, 15, 30, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.product-explanation h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.5rem;
+    color: #222;
+}
+
+.product-explanation h4 {
+    margin: 0.8rem 0 0.4rem;
+    font-size: 1.15rem;
+    color: #333;
+}
+
+.product-explanation p {
+    color: var(--muted);
+    margin: 0 0 0.6rem;
+    font-size: 0.98rem;
+}
+
+.product-explanation ul,
+.product-explanation ol {
+    margin: 0.4rem 0 0.6rem 1.1rem;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* ---------- Opciones y botón ---------- */
+.product-options {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.6rem;
+}
+
+.product-options label {
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.product-options select {
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #e6e0dd;
+    font-size: 0.98rem;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Botón principal */
+.btn-add-to-cart {
+    margin-top: 1.2rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: 30px;
+    border: 0;
+    background: #222;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform .18s ease, background-color .18s ease, color .18s ease;
+    align-self: start;
+}
+
+.btn-add-to-cart:hover {
+    /* Color de acento para hover en el botón */
+    transform: translateY(-3px) scale(1.02);
+    background: var(--capuccino-accent); 
+    color: #fff; 
+}
+
+
+/* ---------- Productos relacionados ---------- */
+.specials .container-products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    padding: 1.4rem var(--page-padding) 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-product .container-img img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+}
+
+/* ---------- Tipografía y pequeños ajustes ---------- */
+.heading-1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #222;
+}
+
+@media (max-width: 1024px) {
+    :root {
+        /* Reducir el padding horizontal general en pantallas medianas */
+        --page-padding: 1.8rem;
+    }
+    
+    .container-product {
+        grid-template-columns: 1fr;
+        padding: 4rem var(--page-padding); /* Usar la variable de padding */
+        gap: 3rem; /* Reducir el gap */
+    }
+
+    /* En mobile, el video debe seguir ocupando todo el ancho */
+    .video-wrapper {
+        grid-column: auto; /* Ya no es necesario forzar las columnas en el layout de 1 columna */
+        max-width: 100%;
+    }
+
+    /* GALERÍA DE VIDEOS (Asumiendo que usa una clase .container-videos-grid que no está en tu CSS, pero la agregaremos) */
+    .container-videos-grid {
+        grid-template-columns: 1fr; /* Una sola columna para los videos de la galería */
+        gap: 1.2rem;
+        padding: 1.4rem var(--page-padding);
+    }
+    /* FIN GALERÍA */
+
+    .video-item video,
+    .video-item iframe {
+        height: auto; /* Mejor dejar que el wrapper responsive lo controle, pero lo ajustamos si es necesario */
+        max-height: 250px;
+    }
+
+    .product-title {
+        font-size: 2.2rem;
+    }
+
+    .product-price {
+        font-size: 1.8rem;
+    }
+    
+    /* Productos Relacionados */
+    .specials .container-products {
+        grid-template-columns: repeat(2, 1fr); /* Mantenemos 2 columnas en tabletas, pero con padding ajustado */
+        padding: 1.4rem var(--page-padding) 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        /* Reducir el padding horizontal general en pantallas pequeñas */
+        --page-padding: 1rem;
+    }
+
+    .container-product {
+        padding: 2rem var(--page-padding);
+        gap: 1.6rem;
+    }
+
+    .video-wrapper::before {
+        padding-top: 56.25%;
+    }
+    
+    .video-item video,
+    .video-item iframe {
+        height: auto;
+        max-height: 180px;
+    }
+
+    .product-title {
+        font-size: 1.8rem;
+    }
+
+    .product-price {
+        font-size: 1.6rem;
+    }
+
+    .product-description,
+    .product-explanation ul,
+    .product-explanation ol {
+        font-size: 0.95rem;
+    }
+    
+    .product-explanation li {
+        margin-bottom: 0.35rem;
+    }
+
+    .product-explanation ol li {
+        margin-bottom: 0.25rem;
+    }
+    
+    /* ☕️ AJUSTE CRÍTICO PARA MÓVILES */
+
+    /* Galería de Videos (Asumiendo que usa una clase .container-videos-grid) */
+    .container-videos-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        gap: 1rem;
+        padding: 1rem var(--page-padding);
+    }
+
+    /* Productos Relacionados */
+    .specials .container-products {
+        /* Cambiamos a 1 columna para productos relacionados en móviles */
+        grid-template-columns: 1fr; 
+        gap: 2rem;
+        padding: 1.4rem var(--page-padding) 2rem;
+    }
+    
+    .card-product {
+        max-width: 300px; /* Limitar el ancho de la tarjeta para que no se estire demasiado */
+        justify-self: center; /* Centrar la tarjeta si se limita el ancho */
+    }
+
+    /* Botón */
+    .btn-add-to-cart {
+        width: 100%; /* El botón se expande a todo el ancho en móvil */
+        align-self: stretch;
+    }
+    
+    .product-options {
+        flex-direction: column; /* Apilar label y select */
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .product-options select {
+        width: 100%; /* El selector se expande a todo el ancho */
+    }
+}

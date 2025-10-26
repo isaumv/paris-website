@@ -1,0 +1,100 @@
+/* ************************************************* */
+/* ====== ESTILOS DE PÁGINAS ESPECÍFICAS (MENÚ) ====== */
+/* ************************************************* */
+
+/* ESTILO GLOBAL PARA EL TÍTULO (Si no está ya definido) */
+.heading-1 {
+    color: var(--dark-color);
+    text-align: center;
+    font-size: 4rem;
+    margin: 3rem auto 5rem;
+    padding-bottom: 0.5rem;
+    /* Usa el color de acento para la línea divisoria */
+    border-bottom: 3px solid var(--accent-focus-color); 
+    max-width: fit-content;
+    font-weight: 700; /* Asegura que el peso de la fuente sea fuerte */
+}
+
+/* --- MENU.HTML (Tablas) --- */
+.menu-table-section {
+    padding: 4rem 2rem;
+    max-width: 110rem;
+    margin: 0 auto;
+}
+.menu-intro {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--dark-color);
+    max-width: 80rem;
+    margin: -3rem auto 5rem; /* Ajuste para separar del título */
+}
+.menu-category-title {
+    color: var(--dark-color);
+    font-size: 3rem;
+    margin-top: 5rem;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--accent-focus-color);
+    padding-bottom: 0.5rem;
+    text-align: center;
+    font-weight: 700;
+}
+.table-container {
+    overflow-x: auto; /* Permite desplazamiento horizontal en móviles */
+    margin-bottom: 4rem;
+}
+.coffee-menu-table {
+    width: 100%;
+    min-width: 60rem; /* Mínimo para móviles */
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.coffee-menu-table thead th {
+    background-color: var(--dark-color); 
+    color: #ffffff; 
+    padding: 1.8rem 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+.coffee-menu-table tbody tr:nth-child(odd) {
+    background-color: #ffffff; 
+}
+.coffee-menu-table tbody tr:nth-child(even) {
+    background-color: var(--background-color); /* Color de fondo claro */
+}
+.coffee-menu-table tbody tr:hover {
+    background-color: var(--primary-color); /* Color primario al pasar el mouse */
+    cursor: pointer;
+}
+.coffee-menu-table tbody td {
+    padding: 1.5rem 2.5rem;
+    vertical-align: middle;
+    color: var(--dark-color);
+}
+.coffee-menu-table tbody td:last-child {
+    font-weight: 800;
+    color: var(--dark-color); 
+    text-align: right;
+    width: 12rem;
+}
+/* Estilo para la lista sencilla de postres */
+.dessert-list {
+    list-style: none;
+    padding: 2rem 0;
+    margin: 0 auto;
+    max-width: 70rem;
+    text-align: center;
+}
+.dessert-list li {
+    font-size: 1.8rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed var(--accent-focus-color);
+    color: var(--dark-color);
+}
+.dessert-list li:last-child {
+    border-bottom: none;
+}

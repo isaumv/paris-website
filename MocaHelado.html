@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Paris Coffee-Shop </title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="MocaHelado.css">
+</head>
+
+<body>
+  <header>
+    <div class="container-hero">
+      <div class="container hero">
+        <div class="customer-support">
+          <i class="fa-solid fa-headset"></i>
+          <div class="content-customer-support">
+            <span class="text">Soporte al cliente</span>
+            <span class="number">123-456-678</span>
+          </div>
+        </div>
+        <div class="container-logo">
+          <i class="fa-solid fa-mug-saucer"></i>
+          <h1 class="logo"><a href="/">Paris Coffee Shop</a></h1>
+        </div>
+
+        <div class="container-user">
+          <i class="fa-solid fa-user"></i>
+          <i class="fa-solid fa-basket-shopping"></i>
+          <div class="content-shopping-cart">
+            <span class="text">Carrito</span>
+            <span class="number">(0)</span>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+    <div class="container-navbar">
+      <nav class="navbar container">
+        <i class="fa-solid fa-bars"></i>
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="MocaHelado.html">Moca Helado</a></li>
+          <li><a href="#">Expresso</a></li>
+          <li class="current-page"><a href="Capuccino.html">Capuccino</a></li>
+          <li><a href="#">Flat White</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+
+        <form class="search-form">
+          <input type="search" placeholder="Buscar..." />
+        </form>
+
+        <button class="btn-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+
+      </nav>
+    </div>
+
+
+  </header>
+  
+
+  <main class="main-content">
+    <section class="container container-product" id="detalles">
+      <div class="product-media">
+        <img src="imagenes/mocahelado.jpeg" alt="Moca Helado" />
+
+        <!-- Video de preparación (usa video local si lo tienes en /Videos) -->
+        <div class="video-wrapper">
+          <video controls poster="imagenes/moca-poster.jpg" width="640" height="360" aria-label="Video preparación Moca Helado">
+            <source src="Videos/moca-preparacion.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Si prefieres incrustar YouTube, reemplaza VIDEO_ID -->
+          <div class="video-embed">
+            <iframe width="640" height="360" src="https://www.youtube.com/embed/TiSc0x9q1ck" title="Preparación Moca Helado" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-details">
+        <h2 class="product-title">Moca Helado</h2>
+        <p class="product-price">s/18.00</p>
+
+        <p class="product-description">
+          Disfruta de nuestro Moca Helado: espresso intenso combinado con helado de vainilla y leche fría, coronado con crema
+          batida y cacao. Un balance perfecto entre amargo y dulce, ideal como postre o bebida refrescante.
+        </p>
+
+        <section class="product-explanation">
+          <section class="product-explanation">
+          <h3>¿Qué es un Moca Helado?</h3>
+          <p>
+            El Moca Helado es una bebida fría y cremosa que combina espresso intenso, chocolate y helado. 
+            Visualmente destaca por sus capas: salsa de chocolate en el fondo y en las paredes del vaso, leche/helado en el centro y espresso encima, todo coronado con crema batida y un remate de chocolate.
+          </p>
+
+          <h4>Ingredientes (1 porción)</h4>
+          <ul>
+            <li>1 shot de espresso (30–40 ml)</li>
+            <li>2–3 cucharadas de salsa de chocolate (más extra para decorar)</li>
+            <li>1 bola de helado de vainilla (~50 g)</li>
+            <li>150–180 ml de leche fría</li>
+            <li>Hielo al gusto (4–6 cubos)</li>
+            <li>Crema batida para coronar</li>
+            <li>Virutas de chocolate o granos para decorar</li>
+          </ul>
+
+          <h4>Preparación </h4>
+          <ol>
+            <li>Coloca 1 cucharada de salsa de chocolate en el fondo del vaso y, con una cuchara, dibuja líneas de chocolate por las paredes interiores del vaso para el efecto visual.</li>
+            <li>Añade hielo al vaso y coloca la bola de helado de vainilla sobre el hielo (esto ayuda a crear la capa cremosa central).</li>
+            <li>Vierte la leche fría con cuidado, llenando hasta dejar espacio para el espresso y la crema.</li>
+            <li>Extrae el shot de espresso. Deja reposar 10–15 s para bajar un poco la temperatura y viértelo lentamente sobre el dorso de una cuchara para que forme una capa sin mezclarse por completo.</li>
+            <li>Cubre con crema batida, rocía con más salsa de chocolate y añade virutas o granos de chocolate como remate. Inserta una pajita y sirve inmediatamente.</li>
+          </ol>
+
+          <h4>Consejos</h4>
+          <ul>
+            <li>Usa un espresso bien extraído para equilibrar la dulzura del helado y la salsa.</li>
+            <li>Si quieres menos dulce, reduce la cantidad de salsa o usa helado de menor contenido de azúcar.</li>
+            <li>Vierte el espresso lentamente para conservar las capas y el efecto visual mostrado en la imagen.</li>
+          </ul>
+        </section>
+
+        <div class="product-options">
+          <label for="size">Tamaño:</label>
+          <select id="size" name="size">
+            <option value="small">Pequeño</option>
+            <option value="medium" selected>Mediano</option>
+            <option value="large">Grande</option>
+          </select>
+        </div>
+
+        <button class="btn-add-to-cart">Agregar al Carrito</button>
+      </div>
+    </section>
+
+    <section class="container video-gallery">
+      <h1 class="heading-1">🎥 Cómo preparamos</h1>
+
+      <div class="container-videos-grid">
+        <div class="video-item">
+          <video controls preload="metadata">
+            <source src="Videos/granosdecafe.mp4" type="video/mp4" />
+            <p>Tu navegador no puede reproducir este video.</p>
+          </video>
+        </div>
+        <div class="video-item">
+          <video controls preload="metadata">
+            <source src="Videos/videodecafe.mp4" type="video/mp4" />
+            <p>Tu navegador no puede reproducir este video.</p>
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="container specials">
+      <h1 class="heading-1">También te puede gustar</h1>
+
+      <div class="container-products">
+        <div class="card-product">
+          <div class="container-img">
+            <img src="imagenes/cafe-helado.jpg" alt="Cafe Helado" />
+          </div>
+          <div class="content-card-product">
+            <h3>Café Helado</h3>
+            <p class="price">s/15.60</p>
+          </div>
+        </div>
+
+        <div class="card-product">
+          <div class="container-img">
+            <img src="imagenes/cafe-mocha.png" alt="Cafe Moccachino" />
+          </div>
+          <div class="content-card-product">
+            <h3>Moccachino</h3>
+            <p class="price">s/18</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"> 
+    <div class="container container-footer">
+      <div class="menu-footer">
+        <div class="contact-info">
+          <p class="title-footer">Información de Contacto</p>
+          <ul>
+            <li>
+              Dirección: 71 Pennington Lane Vernon Rockville, CT
+              06066
+            </li>
+            <li>Teléfono: 123-456-7890</li>
+            <li>Fax: 55555300</li>
+            <li>EmaiL: baristas@support.com</li>
+          </ul>
+          <div class="social-icons">
+            <span class="facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </span>
+            <span class="twitter">
+              <i class="fa-brands fa-twitter"></i>
+            </span>
+            <span class="youtube">
+              <i class="fa-brands fa-youtube"></i>
+            </span>
+            <span class="pinterest">
+              <i class="fa-brands fa-pinterest-p"></i>
+            </span>
+            <span class="instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="information">
+          <p class="title-footer">Información</p>
+          <ul>
+            <li><a href="#">Acerca de Nosotros</a></li>
+            <li><a href="#">Información Delivery</a></li>
+            <li><a href="#">Politicas de Privacidad</a></li>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="contacto.html">Contactános</a></li>
+          </ul>
+        </div>
+
+        <div class="my-account">
+          <p class="title-footer">Mi cuenta</p>
+
+          <ul>
+            <li><a href="#">Mi cuenta</a></li>
+            <li><a href="#">Historial de ordenes</a></li>
+            <li><a href="#">Lista de deseos</a></li>
+            <li><a href="#">Boletín</a></li>
+            <li><a href="#">Reembolsos</a></li>
+          </ul>
+        </div>
+        <div class="col-xs-12
+                col-sm-6
+                col-md-3
+                col-lg-3">
+
+        <div class="newsletter">
+          <p class="title-footer">Boletín informativo</p>
+
+          <div class="content">
+            <p>
+              Suscríbete a nuestros boletines ahora y mantente al
+              día con nuevas colecciones y ofertas exclusivas.
+            </p>
+            <input type="email" placeholder="Ingresa el correo aquí...">
+            <button>Suscríbete</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>
+          Paris Coffee Shop ; 2025
+        </p>
+
+        <img src="imagenes/payment.png" alt="Pagos">
+      </div>
+    </div>
+  </footer>
+  <script src="https://kit.fontawesome.com/81581fb069.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
